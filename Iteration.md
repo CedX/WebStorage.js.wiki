@@ -1,4 +1,4 @@
-The [`LocalStorage`](Programming interface) and [`SessionStorage`](Programming interface) classes are iterable: you can go through all key/value pairs contained using a `for...of` loop.
+The [`LocalStorage`](Programming-interface) and [`SessionStorage`](Programming-interface) classes are iterable: you can go through all key/value pairs contained using a `for...of` loop.
 Each entry is an array with two elements (i.e. the key and the value):
 
 ```js
