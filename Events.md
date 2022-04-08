@@ -17,7 +17,7 @@ function main() {
 ```
 
 The changes are expressed as a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
-of [`SimpleChange`](https://bitbucket.org/cedx/webstorage.js/src/main/src/simple_change.ts) instances, where an `undefined` property indicates an absence of value:
+of [`SimpleChange`](https://github.com/cedx/webstorage.js/blob/main/src/simple_change.ts) instances, where an `undefined` property indicates an absence of value:
 
 ```js
 import {LocalStorage} from "@cedx/webstorage";
