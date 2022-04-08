@@ -4,13 +4,13 @@ This package provides two services dedicated to the Web Storage: the `LocalStora
 import {LocalStorage} from "@cedx/webstorage";
 
 function main() {
-	const storage = new LocalStorage;
+  const storage = new LocalStorage;
 
-	storage.set("foo", "bar");
-	console.log(storage.get("foo")); // "bar"
+  storage.set("foo", "bar");
+  console.log(storage.get("foo")); // "bar"
 
-	storage.setObject("foo", {baz: "qux"});
-	console.log(storage.getObject("foo")); // {baz: "qux"}
+  storage.setObject("foo", {baz: "qux"});
+  console.log(storage.getObject("foo")); // {baz: "qux"}
 }
 ```
 
@@ -23,11 +23,11 @@ Returns the keys of the the associated storage:
 import {LocalStorage} from "@cedx/webstorage";
 
 function main() {
-	const storage = new LocalStorage;
-	console.log(storage.keys); // []
-		
-	storage.set("foo", "bar");
-	console.log(storage.keys); // ["foo"]
+  const storage = new LocalStorage;
+  console.log(storage.keys); // []
+    
+  storage.set("foo", "bar");
+  console.log(storage.keys); // ["foo"]
 }
 ```
 
@@ -38,11 +38,11 @@ Returns the number of entries in the associated storage:
 import {LocalStorage} from "@cedx/webstorage";
 
 function main() {
-	const storage = new LocalStorage;
-	console.log(storage.length); // 0
-		
-	storage.set("foo", "bar");
-	console.log(storage.length); // 1
+  const storage = new LocalStorage;
+  console.log(storage.length); // 0
+    
+  storage.set("foo", "bar");
+  console.log(storage.length); // 1
 }
 ```
 
@@ -53,13 +53,13 @@ Removes all entries from the associated storage:
 import {LocalStorage} from "@cedx/webstorage";
 
 function main() {
-	const storage = new LocalStorage;
+  const storage = new LocalStorage;
 
-	storage.set("foo", "bar");
-	console.log(storage.length); // 1
-		
-	storage.clear();
-	console.log(storage.length); // 0
+  storage.set("foo", "bar");
+  console.log(storage.length); // 1
+    
+  storage.clear();
+  console.log(storage.length); // 0
 }
 ```
 
@@ -71,11 +71,11 @@ When you have done using the service instance, you should call the `destroy()` m
 import {LocalStorage} from "@cedx/webstorage";
 
 function main() {
-	// Work with the service...
-	const storage = new LocalStorage({listenToStorageEvents: true});
+  // Work with the service...
+  const storage = new LocalStorage({listenToStorageEvents: true});
 
-	// Later, cancel the subscription to the storage events.
-	storage.destroy();
+  // Later, cancel the subscription to the storage events.
+  storage.destroy();
 }
 ```
 
@@ -88,12 +88,12 @@ Returns the value associated to the specified key:
 import {LocalStorage} from "@cedx/webstorage";
 
 function main() {
-	const storage = new LocalStorage;
-	console.log(storage.get("foo")); // undefined
-	console.log(storage.get("foo", "qux")); // "qux"
+  const storage = new LocalStorage;
+  console.log(storage.get("foo")); // undefined
+  console.log(storage.get("foo", "qux")); // "qux"
 
-	storage.set("foo", "bar");
-	console.log(storage.get("foo")); // "bar"
+  storage.set("foo", "bar");
+  console.log(storage.get("foo")); // "bar"
 }
 ```
 
