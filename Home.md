@@ -1,7 +1,5 @@
 Services for interacting with the [Web Storage](https://developer.mozilla.org/en-US/docs/Web/API/Storage) in [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
 
-> WARNING: this package is **abandoned** and no longer maintained.
-
 ## Quick start
 Install the latest version of **Web Storage for JS** with [npm](https://www.npmjs.com) package manager:
 
