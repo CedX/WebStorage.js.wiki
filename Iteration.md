@@ -1,23 +1,4 @@
-The [`LocalStorage`](Programming-interface) and [`SessionStorage`](Programming-interface) classes are iterable: you can go through all key/value pairs contained using a `for...of` loop.
-Each entry is an array with two elements (i.e. the key and the value):
-
-```js
-import {LocalStorage} from "@cedx/webstorage";
-
-function main() {
-  const storage = new LocalStorage;
-  storage.set("foo", "bar");
-  storage.set("anotherKey", "anotherValue");
-
-  for (const entry of storage) {
-    console.log(entry);
-    // Round 1: ["foo", "bar"]
-    // Round 2: ["anotherKey", "anotherValue"]
-  }
-}
-```
-
-The `Storage` class is iterable: it implements the [`Symbol.iterator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) function.
+The [`Storage`](Programming-interface) class is iterable: it implements the [`Symbol.iterator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) function.
 You can go through all key/value pairs contained using a `for...of` loop:
 
 ```javascript
