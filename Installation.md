@@ -6,13 +6,11 @@ You can verify if you're already good to go with the following commands:
 
 ```shell
 node --version
-# v17.9.0
+# v18.3.0
 
 npm --version
-# 8.5.5
+# 8.11.0
 ```
-
-> If you plan to play with the package sources, you will also need the latest version of [PowerShell](https://docs.microsoft.com/en-us/powershell).
 
 ## Installing with npm package manager
 
@@ -27,5 +25,5 @@ npm install @cedx/webstorage
 Now in your [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) code, you can use:
 
 ```js
-import {LocalStorage, SessionStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 ```
