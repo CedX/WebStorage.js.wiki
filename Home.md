@@ -17,4 +17,4 @@ For detailed instructions, see the [installation guide](Installation).
 ## See also
 - [API reference](https://cedx.github.io/webstorage.js)
 - [npm package](https://www.npmjs.com/package/@cedx/webstorage)
-- [Code coverage](https://coveralls.io/github/cedx/webstorage.js)
+- [Code coverage](https://app.codecov.io/gh/cedx/webstorage.js)
