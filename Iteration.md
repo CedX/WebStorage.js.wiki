@@ -17,24 +17,22 @@ function main() {
 }
 ```
 
-The `Storage` class is iterable: it implements the [`KeyValueIterable<String, String>`](https://api.haxe.org/KeyValueIterable.html) protocol.
-You can go through all key/value pairs contained using a `for` loop:
+The `Storage` class is iterable: it implements the [`Symbol.iterator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) function.
+You can go through all key/value pairs contained using a `for...of` loop:
 
-```haxe
-import webstorage.Storage;
+```javascript
+import {Storage} from "@cedx/webstorage";
 
-function main() {
-  final localStorage = Storage.local();
-  localStorage.set("foo", "bar");
-  localStorage.set("bar", "baz");
-  localStorage.set("baz", "qux");
+const localStorage = Storage.local()
+  .set("foo", "bar")
+  .set("bar", "baz")
+  .set("baz", "qux");
 
-  for (key => value in localStorage) {
-    trace('$key => $value');
-    // Round 1: "foo => bar"
-    // Round 2: "bar => baz"
-    // Round 3: "baz => qux"
-  }
+for (const [key, value] of localStorage) {
+  console.log(`${key} => ${value}`);
+  // Round 1: "foo => bar"
+  // Round 2: "bar => baz"
+  // Round 3: "baz => qux"
 }
 ```
 
@@ -42,22 +40,20 @@ function main() {
 
 If you have configured the instance to use a [key prefix](Key-prefix), the iteration will only loop over the values that have that same key prefix:
 
-```haxe
-import webstorage.Storage;
+```javascript
+import {Storage} from "@cedx/webstorage";
 
-function main() {
-  final sessionStorage = Storage.session();
-  sessionStorage.set("foo", "bar");
-  sessionStorage.set("prefix:bar", "baz");
+const localStorage = Storage.local()
+  .set("foo", "bar")
+  .set("prefix:bar", "baz");
 
-  final prefixedStorage = Storage.session({keyPrefix: "prefix:"});
-  prefixedStorage.set("baz", "qux");
+const prefixedStorage = Storage.local({keyPrefix: "prefix:"})
+  .set("baz", "qux");
 
-  for (key => value in prefixedStorage) {
-    trace('$key => $value');
-    // Round 1: "bar => baz"
-    // Round 2: "baz => qux"
-  }
+for (const [key, value] of prefixedStorage) {
+  console.log(`${key} => ${value}`);
+  // Round 1: "bar => baz"
+  // Round 2: "baz => qux"
 }
 ```
 
