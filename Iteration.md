@@ -24,11 +24,11 @@ If you have configured the instance to use a [key prefix](Key-prefix), the itera
 ```javascript
 import {Storage} from "@cedx/webstorage";
 
-const localStorage = Storage.local()
+Storage.session()
   .set("foo", "bar")
   .set("prefix:bar", "baz");
 
-const prefixedStorage = Storage.local({keyPrefix: "prefix:"})
+const prefixedStorage = Storage.session({keyPrefix: "prefix:"})
   .set("baz", "qux");
 
 for (const [key, value] of prefixedStorage) {
