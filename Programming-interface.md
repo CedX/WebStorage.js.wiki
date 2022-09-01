@@ -1,7 +1,7 @@
 This package provides two services dedicated to the Web Storage: the `LocalStorage` and `SessionStorage` classes.
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -20,7 +20,7 @@ Each class extends from the `WebStorage` abstract class that has the following A
 Returns the keys of the the associated storage:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -35,7 +35,7 @@ function main() {
 Returns the number of entries in the associated storage:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -50,7 +50,7 @@ function main() {
 Removes all entries from the associated storage:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -68,7 +68,7 @@ When a service is instantiated, it can listen to the global [storage events](htt
 When you have done using the service instance, you should call the `destroy()` method to cancel the subscription to these events.
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   // Work with the service...
@@ -85,7 +85,7 @@ See the [events](Events) section for more information.
 Returns the value associated to the specified key:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -103,7 +103,7 @@ Returns `undefined` or the given default value if the key is not found.
 Deserializes and returns the value associated to the specified key:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -123,7 +123,7 @@ Returns `undefined` or the given default value if the key is not found.
 Returns a boolean value indicating whether the associated storage contains the specified key:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -140,7 +140,7 @@ Looks up the value of the specified key, or add a new value if it isn't there.
 Returns the value associated to the key, if there is one. Otherwise calls `ifAbsent` to get a new value, associates the key to that value, and then returns the new value:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -161,7 +161,7 @@ Looks up the value of the specified key, or add a new value if it isn't there.
 Returns the deserialized value associated to the key, if there is one. Otherwise calls `ifAbsent` to get a new value, serializes and associates the key to that value, and then returns the new value:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -182,7 +182,7 @@ function main() {
 Removes the value associated to the specified key:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -201,7 +201,7 @@ Returns the value associated with the specified key before it was removed.
 Associates a given value to the specified key:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   const storage = new LocalStorage;
@@ -216,7 +216,7 @@ function main() {
 Serializes and associates a given value to the specified key:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 	
 function main() {
   const storage = new LocalStorage;
