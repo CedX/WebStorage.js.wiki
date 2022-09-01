@@ -4,7 +4,7 @@ This package provides two services dedicated to the Web Storage: the `LocalStora
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
 
   storage.set("foo", "bar");
   console.log(storage.get("foo")); // "bar"
@@ -23,7 +23,7 @@ Returns the keys of the the associated storage:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.keys); // []
     
   storage.set("foo", "bar");
@@ -38,7 +38,7 @@ Returns the number of entries in the associated storage:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.length); // 0
     
   storage.set("foo", "bar");
@@ -53,7 +53,7 @@ Removes all entries from the associated storage:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
 
   storage.set("foo", "bar");
   console.log(storage.length); // 1
@@ -72,7 +72,7 @@ import {Storage} from "@cedx/webstorage";
 
 function main() {
   // Work with the service...
-  const storage = new LocalStorage({listenToStorageEvents: true});
+  const storage = Storage.local({listenToGlobalEvents: true});
 
   // Later, cancel the subscription to the storage events.
   storage.destroy();
@@ -88,7 +88,7 @@ Returns the value associated to the specified key:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.get("foo")); // undefined
   console.log(storage.get("foo", "qux")); // "qux"
 
@@ -106,7 +106,7 @@ Deserializes and returns the value associated to the specified key:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.getObject("foo")); // undefined
   console.log(storage.getObject("foo", "qux")); // "qux"
   
@@ -126,7 +126,7 @@ Returns a boolean value indicating whether the associated storage contains the s
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.has("foo")); // false
     
   storage.set("foo", "bar");
@@ -143,7 +143,7 @@ Returns the value associated to the key, if there is one. Otherwise calls `ifAbs
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.has("foo")); // false
 
   let value = storage.putIfAbsent("foo", () => "bar");
@@ -164,7 +164,7 @@ Returns the deserialized value associated to the key, if there is one. Otherwise
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.has("foo")); // false
 
   let value = storage.putObjectIfAbsent("foo", () => 123);
@@ -185,7 +185,7 @@ Removes the value associated to the specified key:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
 
   storage.set("foo", "bar");
   console.log(storage.has("foo")); // true
@@ -204,7 +204,7 @@ Associates a given value to the specified key:
 import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.get("foo")); // undefined
     
   storage.set("foo", "bar");
@@ -219,7 +219,7 @@ Serializes and associates a given value to the specified key:
 import {Storage} from "@cedx/webstorage";
 	
 function main() {
-  const storage = new LocalStorage;
+  const storage = Storage.local();
   console.log(storage.getObject("foo")); // undefined
     
   storage.setObject("foo", {bar: "baz"});
