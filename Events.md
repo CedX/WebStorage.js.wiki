@@ -2,14 +2,14 @@ The [`WebStorage`](Programming-interface) class is an [`EventTarget`](https://de
 
 > If you target browsers that do not support the `EventTarget` constructor, you will need a dedicated polyfill. We recommend using the [`@ungap/event-target`](https://www.npmjs.com/package/@ungap/event-target) package.   
 
-You can subscribe to these `changes` events using the `addEventListener()` method:
+You can subscribe to these `changes` events using the `onChange()` method:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
-  storage.addEventListener(LocalStorage.eventChanges, event => {
+  const storage = Storage.local();
+  storage.onChange(event => {
     const changes = event.detail;
     for (const [key, value] of changes.entries()) console.log(`${key}: ${value}`);
   });
@@ -20,11 +20,11 @@ The changes are expressed as a [`Map`](https://developer.mozilla.org/en-US/docs/
 of [`SimpleChange`](https://github.com/cedx/webstorage.js/blob/main/src/simple_change.ts) instances, where an `undefined` property indicates an absence of value:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
-  const storage = new LocalStorage;
-  storage.addEventListener(LocalStorage.eventChanges, event => {
+  const storage = Storage.local();
+  storage.onChange(event => {
     const changes = event.detail;
     for (const [key, change] of changes.entries()) console.log({
       key,
@@ -59,13 +59,13 @@ When a change is made to the storage area within the context of another document
 The class constructors have an optional `listenToStorageEvents` parameter that allows to enable the subscription to the global storage events:
 
 ```js
-import {LocalStorage} from "@cedx/webstorage";
+import {Storage} from "@cedx/webstorage";
 
 function main() {
   // Enable the subscription to the global events of the local storage.
-  const storage = new LocalStorage({listenToStorageEvents: true});
+  const storage = Storage.local({listenToStorageEvents: true});
 
-  storage.addEventListener(LocalStorage.eventChanges, event => {
+  storage.onChange(event => {
     // Also occurs when the local storage is changed in another document.
   });
 
