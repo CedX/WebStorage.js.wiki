@@ -16,6 +16,6 @@ For detailed instructions, see the [installation guide](Installation).
 - [Events](Events)
 
 ## See also
-- [API reference](https://cedx.github.io/webstorage.js)
+- [API reference](https://docs.belin.io/webstorage.js)
 - [npm package](https://www.npmjs.com/package/@cedx/webstorage)
 - [Code coverage](https://app.codecov.io/gh/cedx/webstorage.js)
