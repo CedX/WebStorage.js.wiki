@@ -1,5 +1,6 @@
-Services for interacting with the [Web Storage](https://developer.mozilla.org/en-US/docs/Web/API/Storage) in [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
-
+Service for interacting with the [Web Storage](https://developer.mozilla.org/docs/Web/API/Storage)
+in [JavaScript](https://developer.mozilla.org/docs/Web/JavaScript).
+	
 ## Quick start
 Install the latest version of **Web Storage for JS** with [npm](https://www.npmjs.com) package manager:
 
@@ -14,8 +15,3 @@ For detailed instructions, see the [installation guide](Installation).
 - [Key prefix](Key-prefix)
 - [Iteration](Iteration)
 - [Events](Events)
-
-## See also
-- [API reference](https://docs.belin.io/webstorage.js)
-- [npm package](https://www.npmjs.com/package/@cedx/webstorage)
-- [Code coverage](https://app.codecov.io/gh/cedx/webstorage.js)
