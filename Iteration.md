@@ -27,14 +27,10 @@ Storage.session()
   .set("foo", "bar")
   .set("prefix:bar", "baz");
 
-const prefixedStorage = Storage.session({keyPrefix: "prefix:"})
-  .set("baz", "qux");
-
-for (const [key, value] of prefixedStorage) {
-  console.log(`${key} => ${value}`);
-  // Round 1: "bar => baz"
-  // Round 2: "baz => qux"
-}
+const prefixedStorage = Storage.session({keyPrefix: "prefix:"}).set("baz", "qux");
+for (const [key, value] of prefixedStorage) console.log(`${key} => ${value}`);
+// Round 1: "bar => baz"
+// Round 2: "baz => qux"
 ```
 
 > [!NOTE]
