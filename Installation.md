@@ -6,7 +6,7 @@ You can verify if you're already good to go with the following command:
 
 ```shell
 node --version
-# v22.3.0
+# v23.1.0
 ```
 
 ## Installing with npm package manager
