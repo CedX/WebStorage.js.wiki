@@ -15,3 +15,6 @@ For detailed instructions, see the [installation guide](Installation).
 - [Key prefix](Key-prefix)
 - [Iteration](Iteration)
 - [Events](Events)
+
+## See also
+- [API reference](https://cedx.github.io/webstorage.js)
